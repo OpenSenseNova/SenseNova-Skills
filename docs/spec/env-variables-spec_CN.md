@@ -4,6 +4,8 @@
 > `sn-ppt-*` PPT 套件使用独立的 `SN_PPT_*` 配置体系（Bundled 回退层），
 > 见 [`../sn-ppt-generate_cn.md`](../sn-ppt-generate_cn.md) 的 API Key 章节。
 
+> `sn-image-to-layers` 不属于上述 `SN_*` 配置体系：它使用宿主 Agent 自身的模型和图片编辑工具，不读取 `SN_IMAGE_GEN_*` 选择模型或认证。宿主工具的权限、费用和数据处理方式由宿主及其服务商决定。
+
 > **TL;DR**：默认场景下，用户只需关注 4 个变量——`SN_BASE_URL`、`SN_API_KEY`、`SN_CHAT_MODEL`、`SN_IMAGE_GEN_MODEL`（除 `SN_API_KEY` 外，其余三项带有内置默认值）；如需对某一类能力做更细粒度的覆盖，再额外设置 `SN_TEXT_*`、`SN_VISION_*`、`SN_CHAT_*` 等专属/分组变量。API Key 仍需具备所选模型的调用权限，其他运行依赖和 Agent 登录按各技能指南配置。
 
 ## 一、设计目标
@@ -93,6 +95,16 @@ SN_VISION_*  ┘                     ├─►  SN_*（全局）  ─►  内置
 - ACP Agent 使用所选 Codex、Claude Code 或 Hermes 自身的认证和模型配置，不由 `SN_CHAT_*` 配置其登录或模型。直接生图不需要 ACP Agent；按需求改写需额外准备对应 ACP 服务及认证。
 
 完整步骤与两地区 Base URL 见 [Image Studio 使用指南](../sn-image-studio_cn.md)。
+
+### 4.5 Image to Layers 的独立缓存配置
+
+`sn-image-to-layers` 无需在本规范中配置模型 Key、Base URL 或模型名。可选变量 `LAYER_SKILL_CACHE` 仅指定本地依赖与运行时缓存目录，默认是 `~/.cache/sn-image-to-layers`，不是任务产物目录。
+
+- 目录必须可写；`host.py setup` 通过 npm 和 pip 联网安装依赖，不修改 skill 源码目录。
+- 安装和后续运行应使用相同的缓存配置与 Python 环境；离线使用需提前准备与当前平台和 Python 匹配的缓存。
+- 每次拆层的输入、图层和导出结果保存在 `--run` 指定的独立任务目录中。
+
+完整步骤见[图片拆层使用指南](../sn-image-to-layers_cn.md)。
 
 ## 五、用户视角的两套配置面
 

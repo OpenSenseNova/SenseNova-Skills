@@ -25,6 +25,7 @@ SenseNova 系列模型可直接接入 [OpenClaw](https://openclaw.ai/)、[hermes
 
 ## News · 最新动态
 
+- **2026-12-04**：[图片拆层](docs/sn-image-to-layers_cn.md)上线，将单张图片拆解为可编辑图层与合成预览，支持按需交付 PPTX 和本地交互编辑。
 - **2026-11-13**：[Image Studio](docs/sn-image-studio_cn.md) 上线，支持双语风格案例浏览、提示词编辑和 U1.5 生图 / 改图，也可通过 Codex、Claude Code 或 Hermes 的 ACP 接入按需求改写提示词。
 - **2026-10-29**：[代码视频](docs/sn-code-video_cn.md)上线，用代码制作 MP4，支持声音制作、逐帧审阅和成片验证。
 - **2026-10-09**：[Proactive Agent](docs/sn-proactive-agent_cn.md) 在 Hermes 之外新增 OpenClaw Gateway 接入，接受建议后可在原会话继续执行。
@@ -88,6 +89,8 @@ Hermes 把目录换成 `~/.hermes/skills/` 即可。
 
 Image Studio 的[独立使用指南](docs/sn-image-studio_cn.md)介绍双语网页、独立生图客户端，以及可选的 Codex、Claude Code 或 Hermes ACP 接入。
 
+图片拆层请参考[独立使用指南](docs/sn-image-to-layers_cn.md)。它使用宿主 Agent 的模型和参考图编辑工具完成规划与重建，本地脚本负责渲染和导出，不经过 `sn-image-base` runner，也不使用 `SN_IMAGE_GEN_*` 配置。
+
 | 名称                                                 | 标签            | 描述                                                                                              |
 | -------------------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------- |
 | [`sn-image-doctor`](skills/sn-image-doctor/SKILL.md)           | 环境诊断          | 检查 SenseNova-Skills 环境，验证 `sn-image-base` 安装、Python 依赖与必填环境变量；交互式补齐缺失项并写入 `.env`。               |
@@ -96,6 +99,7 @@ Image Studio 的[独立使用指南](docs/sn-image-studio_cn.md)介绍双语网�
 | [`sn-image-imitate`](skills/sn-image-imitate/SKILL.md) | 图像风格模仿（Tier 1） | 给定一张参考图像和目标内容描述，模仿其风格生成新图像。 |
 | [`sn-image-resume`](skills/sn-image-resume/SKILL.md) | 简历图片生成（Tier 1） | 给定一份简历信息，生成简历图片。 |
 | [`sn-image-studio`](skills/sn-image-studio/SKILL.md) | 图片工作台 | 双语网页工作台，支持风格案例浏览、提示词编辑、输入图上传与 SenseNova U1.5 生图 / 改图；可直接生成、通过 ACP 按需求改写提示词，或发布已有案例。 |
+| [`sn-image-to-layers`](skills/sn-image-to-layers/SKILL.md) | 图片拆层 | 将海报、截图或单页设计拆解为图层素材和合成预览，支持遮挡内容重建、本地交互编辑及按需交付可编辑 PPTX；需要宿主提供符合要求的图片编辑工具。 |
 
 
 ### 📊 演示文稿（PPT）
