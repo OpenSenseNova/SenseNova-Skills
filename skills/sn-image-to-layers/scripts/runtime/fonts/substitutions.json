@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "source-han-sans-sc-vf",
+      "kind": "same_family_name",
+      "families": ["Source Han Sans SC", "Source Han Sans SC VF"],
+      "source": "https://github.com/adobe-fonts/source-han-sans/tree/release/Variable"
+    },
+    {
+      "id": "source-han-serif-sc-vf",
+      "kind": "same_family_name",
+      "families": ["Source Han Serif SC", "Source Han Serif SC VF"],
+      "source": "https://github.com/adobe-fonts/source-han-serif/tree/release/Variable"
+    },
+    {
+      "id": "noto-sans-sc",
+      "kind": "regional_variant",
+      "families": [
+        "Noto Sans SC",
+        "Noto Sans CJK SC"
+      ],
+      "source": "https://github.com/notofonts/noto-cjk/blob/main/Sans/README.md"
+    },
+    {
+      "id": "noto-sans-tc",
+      "kind": "regional_variant",
+      "families": [
+        "Noto Sans TC",
+        "Noto Sans CJK TC"
+      ],
+      "source": "https://github.com/notofonts/noto-cjk/blob/main/Sans/README.md"
+    },
+    {
+      "id": "noto-sans-hk",
+      "kind": "regional_variant",
+      "families": [
+        "Noto Sans HK",
+        "Noto Sans CJK HK"
+      ],
+      "source": "https://github.com/notofonts/noto-cjk/blob/main/Sans/README.md"
+    },
+    {
+      "id": "noto-sans-jp",
+      "kind": "regional_variant",
+      "families": [
+        "Noto Sans JP",
+        "Noto Sans CJK JP"
+      ],
+      "source": "https://github.com/notofonts/noto-cjk/blob/main/Sans/README.md"
+    },
+    {
+      "id": "noto-sans-kr",
+      "kind": "regional_variant",
+      "families": [
+        "Noto Sans KR",
+        "Noto Sans CJK KR"
+      ],
+      "source": "https://github.com/notofonts/noto-cjk/blob/main/Sans/README.md"
+    },
+    {
+      "id": "noto-serif-sc",
+      "kind": "regional_variant",
+      "families": [
+        "Noto Serif SC",
+        "Noto Serif CJK SC"
+      ],
+      "source": "https://github.com/notofonts/noto-cjk/blob/main/Serif/README.md"
+    },
+    {
+      "id": "noto-serif-tc",
+      "kind": "regional_variant",
+      "families": [
+        "Noto Serif TC",
+        "Noto Serif CJK TC"
+      ],
+      "source": "https://github.com/notofonts/noto-cjk/blob/main/Serif/README.md"
+    },
+    {
+      "id": "noto-serif-hk",
+      "kind": "regional_variant",
+      "families": [
+        "Noto Serif HK",
+        "Noto Serif CJK HK"
+      ],
+      "source": "https://github.com/notofonts/noto-cjk/blob/main/Serif/README.md"
+    },
+    {
+      "id": "noto-serif-jp",
+      "kind": "regional_variant",
+      "families": [
+        "Noto Serif JP",
+        "Noto Serif CJK JP"
+      ],
+      "source": "https://github.com/notofonts/noto-cjk/blob/main/Serif/README.md"
+    },
+    {
+      "id": "noto-serif-kr",
+      "kind": "regional_variant",
+      "families": [
+        "Noto Serif KR",
+        "Noto Serif CJK KR"
+      ],
+      "source": "https://github.com/notofonts/noto-cjk/blob/main/Serif/README.md"
+    },
+    {
+      "id": "arial",
+      "kind": "metric_compatible",
+      "families": [
+        "Arimo",
+        "Liberation Sans",
+        "Arial"
+      ],
+      "source": "https://chromium.googlesource.com/external/fontconfig/+/master/conf.d/30-metric-aliases.conf"
+    },
+    {
+      "id": "times",
+      "kind": "metric_compatible",
+      "families": [
+        "Tinos",
+        "Liberation Serif",
+        "Times New Roman"
+      ],
+      "source": "https://chromium.googlesource.com/external/fontconfig/+/master/conf.d/30-metric-aliases.conf"
+    },
+    {
+      "id": "courier",
+      "kind": "metric_compatible",
+      "families": [
+        "Cousine",
+        "Liberation Mono",
+        "Courier New"
+      ],
+      "source": "https://chromium.googlesource.com/external/fontconfig/+/master/conf.d/30-metric-aliases.conf"
+    },
+    {
+      "id": "calibri",
+      "kind": "metric_compatible",
+      "families": [
+        "Carlito",
+        "Calibri"
+      ],
+      "source": "https://github.com/googlefonts/carlito"
+    },
+    {
+      "id": "cambria",
+      "kind": "metric_compatible",
+      "families": [
+        "Caladea",
+        "Cambria"
+      ],
+      "source": "https://chromium.googlesource.com/external/fontconfig/+/master/conf.d/30-metric-aliases.conf"
+    }
+  ]
+}

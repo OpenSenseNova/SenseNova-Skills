@@ -1,0 +1,11 @@
+import {writeArtifact} from './immutable-files.mjs';
+import {encodeLosslessPNG} from './lossless-png.mjs';
+import path from 'node:path';
+import {hydrateTextures} from './material-fill.mjs';
+import {readFile} from 'node:fs/promises';
+const [source,output]=process.argv.slice(2);
+const chunks=[];
+if(source==='-')for await(const chunk of process.stdin)chunks.push(chunk);
+const bytes=source==='-'?Buffer.concat(chunks):Buffer.from(await hydrateTextures(await readFile(source,'utf8'),path.dirname(source),readFile));
+const rendered=await encodeLosslessPNG(bytes);
+if(output==='-')process.stdout.write(rendered);else await writeArtifact(output,rendered);

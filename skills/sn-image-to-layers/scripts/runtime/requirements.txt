@@ -1,0 +1,7 @@
+Pillow>=11.2.1,<12
+fonttools>=4.55
+numpy>=1.24,<3
+uharfbuzz>=0.39,<1
+skia-pathops>=0.8.0.post2,<1
+scipy>=1.10,<2
+opencv-python-headless>=4.8,<5

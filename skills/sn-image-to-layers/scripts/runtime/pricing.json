@@ -1,0 +1,32 @@
+{
+  "version": "user-2026-10-23",
+  "source": "用户提供的供应商standard档位参考价格",
+  "actual_billing_confirmed": false,
+  "exchange_rate": null,
+  "group_multiplier": null,
+  "models": {
+    "gpt-6.1-sol": {
+      "quoted_model": "gpt-6.1-sol/azure_L/qwb",
+      "currency": "CNY",
+      "basis": "reference_standard_token_rates",
+      "rates": {
+        "input": 14,
+        "output": 70,
+        "cache_read": 0.7,
+        "cache_write": 17.5
+      }
+    },
+    "gpt-image-2.5-flare": {
+      "quoted_model": "gpt-image-2.5-flare/azure_L/qwb",
+      "currency": "USD",
+      "basis": "reference_standard_before_group_multiplier",
+      "rates": {
+        "input_image": 8,
+        "cached_image": 2,
+        "input_text": 5,
+        "cached_text": 1.25,
+        "output_image": 30
+      }
+    }
+  }
+}

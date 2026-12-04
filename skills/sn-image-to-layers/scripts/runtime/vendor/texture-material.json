@@ -1,0 +1,11 @@
+{
+  "package": "reconstruction-texture-material",
+  "source": "shared/texture-material",
+  "files": {
+    "texture_material/__init__.py": "13210ccbec0a9c810645502eb98e9f834fee44b784e481da7fb8dccc1ef2a4a8",
+    "texture_material/contract.py": "681d507c6c37991acde2f8290607ee1a74809e8e164be8868a641d7ab54a91fe",
+    "texture_material/engine.py": "ffea3cd440254b694decf426927d9cb3dd88485bb00717f51567e743d63bf38c"
+  },
+  "version": "1.0.1",
+  "source_pyproject_sha256": "eb22721c6dd3d4541904b42d7d34842297d36528801f3346f3d43ab9077d9734"
+}
