@@ -1,0 +1,2 @@
+# The renderer reads this bundled template even in checkouts without Git LFS.
+/scripts/runtime/src/pptx-template.pptx binary !filter
