@@ -8,6 +8,8 @@ This guide walks you through installing [OpenClaw](https://openclaw.ai/) or [her
 
 For Image Studio, follow its [standalone setup guide](docs/sn-image-studio.md). Direct image generation does not require either Agent; prompt adaptation uses a selected Codex, Claude Code, or Hermes ACP server.
 
+For Image to Layers, follow its [dedicated guide](docs/sn-image-to-layers.md). It uses the host Agent's model and image editing tool rather than a separately configured SenseNova image API. A working chat model alone is not sufficient.
+
 ---
 
 ## 0. Prepare your SenseNova API key and endpoint
@@ -358,6 +360,7 @@ Swap "OpenClaw" and the path for `hermes-agent` / `~/.hermes/skills/` to use thi
 
 Some skills need extra Python deps, API keys, or runtime tools. Check the relevant guide:
 
+- Image to Layers: [`docs/sn-image-to-layers.md`](docs/sn-image-to-layers.md) (Python 3.10+, Node.js 22+, npm, a writable runtime cache, and a host image editing tool that accepts reference images and preserves foreground transparency)
 - Image & visualization: [`docs/sn-image-generate_en.md`](docs/sn-image-generate_en.md)
 - Image Studio: [`docs/sn-image-studio.md`](docs/sn-image-studio.md) (Python 3.10+, standalone image dependencies, SenseNova image credentials, and optional Codex / Claude Code / Hermes ACP setup)
 - Presentations: [`docs/sn-ppt-generate.md`](docs/sn-ppt-generate.md)
@@ -371,6 +374,8 @@ Some skills need extra Python deps, API keys, or runtime tools. Check the releva
 ---
 
 ## 4. End-to-end smoke test
+
+For `sn-image-to-layers`, run `python3 skills/sn-image-to-layers/scripts/host.py doctor` from the repository root. If dependencies are missing, run the same script with `setup`, then repeat `doctor`. Setup requires network access and installs dependencies into a separate cache. This checks the local environment only: also verify the host image editing tool can accept a reference image, preserve foreground alpha in PNG output, and match the reference proportions. Follow [the guide](docs/sn-image-to-layers.md) for an Agent-driven image decomposition and visual review; skill discovery or `doctor` alone does not confirm end-to-end operation.
 
 Start the agent and ask:
 

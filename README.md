@@ -24,6 +24,7 @@ The skills cover **image generation & visualization**, **slide-deck (PPT) genera
 
 ## News
 
+- **2026-12-04**: [Image to Layers](docs/sn-image-to-layers.md) is now available: split a single image into editable layers and a composite preview, with optional PPTX delivery and a local editing interface.
 - **2026-11-13**: [Image Studio](docs/sn-image-studio.md) is now available: browse bilingual style cases, edit prompts, and generate or edit U1.5 images, with optional ACP-assisted prompt adaptation through Codex, Claude Code, or Hermes.
 - **2026-10-29**: [Code Video](docs/sn-code-video.md) adds code-driven MP4 creation with sound, frame review, and output verification.
 - **2026-10-09**: [Proactive Agent](docs/sn-proactive-agent.md) adds OpenClaw Gateway integration alongside Hermes, with accepted suggestions continuing in the original session.
@@ -89,6 +90,8 @@ Per-category Python dependencies, API keys, and invocation examples are document
 
 Image Studio has its own [setup and usage guide](docs/sn-image-studio.md) for the bilingual Web UI, standalone image client, and optional ACP integration with Codex, Claude Code, or Hermes.
 
+Image to Layers has a separate [setup and usage guide](docs/sn-image-to-layers.md). It uses the host Agent's model and reference-image editing tool for planning and reconstruction, with local scripts for rendering and export; it does not use the `sn-image-base` runner or `SN_IMAGE_GEN_*` configuration.
+
 | Name                                               | Label                          | Description                                                                                                                                                       |
 | -------------------------------------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`sn-image-doctor`](skills/sn-image-doctor/SKILL.md)           | Environment Doctor             | Validates the SenseNova-Skills environment — checks `sn-image-base` install, Python deps, and required env vars; interactively fills missing values into `.env`. |
@@ -97,6 +100,7 @@ Image Studio has its own [setup and usage guide](docs/sn-image-studio.md) for th
 | [`sn-image-imitate`](skills/sn-image-imitate/SKILL.md) | Image Imitation (Tier 1) | Given one reference image and a target content prompt, generates a new image that imitates the reference. |
 | [`sn-image-resume`](skills/sn-image-resume/SKILL.md) | Resume Image Generation (Tier 1) | Given resume information, generates a resume image. |
 | [`sn-image-studio`](skills/sn-image-studio/SKILL.md) | Image Studio | Bilingual Web workbench for style cases, editable prompts, uploaded inputs, and SenseNova U1.5 image generation/editing. Supports direct generation, ACP-assisted prompt adaptation, and publishing supplied cases. |
+| [`sn-image-to-layers`](skills/sn-image-to-layers/SKILL.md) | Image Layer Decomposition | Splits a poster, screenshot, or single-page design into layer assets and a composite preview. Supports reconstruction of occluded content, local interactive editing, and optional editable PPTX delivery; requires a compatible host image editing tool. |
 
 
 ### 📊 Presentations (PPT)
