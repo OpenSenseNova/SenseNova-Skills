@@ -3,15 +3,20 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import re
 import shutil
+import tempfile
 from pathlib import Path
 
 from studio_errors import StudioError
 
 WEB_DIR = Path(__file__).resolve().parents[1] / "assets" / "web"
 CATALOG_PATH = WEB_DIR / "catalog-prompts.json"
+IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
+PREVIEW_LONG_EDGE = 1600
+PREVIEW_QUALITY = 85
 PUBLIC_CASE_FIELDS = {
     "name", "category", "mode", "style", "suggestion", "originalPrompt", "promptLocales",
     "format", "preview", "before", "beforeLabel", "inputImages", "requiredInputs", "width", "height",
@@ -31,6 +36,119 @@ def example_paths(item):
             raise ValueError("第二组样例须与图片编辑案例的原图和结果配套。")
         paths.extend((alternate.get("before"), alternate.get("preview")))
     return paths
+
+
+def example_asset_path(case_id, web_dir, value):
+    if not isinstance(value, str) or not value.startswith("assets/"):
+        raise ValueError(f"{case_id}: 样例图片须指向 assets/ 内的本地图片。")
+    path = (web_dir / value).resolve()
+    if not path.is_relative_to((web_dir / "assets").resolve()) or not path.is_file() or path.suffix.lower() not in IMAGE_EXTENSIONS:
+        raise ValueError(f"{case_id}: {value} 图片不存在或格式不支持。")
+    return path
+
+
+def replace_example_paths(item, replacements):
+    for example in (item, item.get("alternateExample", {})):
+        for key in ("preview", "before"):
+            if key in example:
+                example[key] = replacements.get(example[key], example[key])
+    if "inputImages" in item:
+        item["inputImages"] = [replacements.get(path, path) if isinstance(path, str) else path
+                               for path in item["inputImages"]]
+
+
+def compress_preview(source, *, reuse_webp=False):
+    """Encode a display image, or return None when reusing a published WebP."""
+    from PIL import Image, ImageOps
+
+    if source.suffix.lower() not in IMAGE_EXTENSIONS:
+        raise ValueError("案例样例图须为 PNG、JPG 或 WebP。")
+    try:
+        with Image.open(source, formats=["PNG", "JPEG", "WEBP"]) as image:
+            fits = max(image.size) <= PREVIEW_LONG_EDGE
+            small_webp = image.format == "WEBP" and fits and image.getexif().get(274, 1) == 1
+            if reuse_webp and small_webp:
+                return None
+
+            options = {"format": "WEBP", "quality": PREVIEW_QUALITY, "method": 4}
+            if image.mode in {"RGB", "RGBA", "P", "PA"}:
+                options["icc_profile"] = image.info.get("icc_profile")
+            loop = image.info.get("loop", 0)
+            frames, durations = [], []
+            # An APNG default image is a poster outside the animation.
+            for index in range(int(bool(image.info.get("default_image"))), getattr(image, "n_frames", 1)):
+                image.seek(index)
+                frame = ImageOps.exif_transpose(image)
+                mode = "RGBA" if frame.has_transparency_data else "RGB"
+                if frame.mode != mode:
+                    frame = frame.convert(mode)
+                frame.thumbnail((PREVIEW_LONG_EDGE, PREVIEW_LONG_EDGE), Image.Resampling.LANCZOS)
+                frames.append(frame)
+                durations.append(image.info.get("duration", 0))
+            if len(frames) > 1:
+                options.update(save_all=True, append_images=frames[1:], duration=durations, loop=loop)
+            encoded = io.BytesIO()
+            frames[0].save(encoded, **options)
+    except Image.DecompressionBombError as exc:
+        raise ValueError(f"案例样例图的像素数过大：{source.name}") from exc
+    if small_webp and encoded.tell() >= source.stat().st_size:
+        return source.read_bytes()
+    return encoded.getvalue()
+
+
+def stage_preview(staging, content):
+    name = hashlib.sha256(content).hexdigest()[:24] + ".webp"
+    path = f"assets/{name}"
+    (staging / path).write_bytes(content)
+    return path
+
+
+def stage_case_images(case_id, item, supplied, published_paths, web_dir, staging, *, input_images=()):
+    if not isinstance(item["inputImages"], list):
+        raise ValueError(f"{case_id}: inputImages 须为示例输入图列表。")
+    (staging / "assets").mkdir()
+    assets_dir = (web_dir / "assets").resolve()
+    new_paths = set()
+    for key, source in supplied.items():
+        if source is None:
+            continue
+        ref = stage_preview(staging, compress_preview(source))
+        new_paths.add(ref)
+        if key == "before":
+            aliases = [item.get("before")]
+            resolved = source.resolve()
+            if resolved.is_relative_to(assets_dir):
+                aliases.append("assets/" + resolved.relative_to(assets_dir).as_posix())
+            item["inputImages"] = [ref if isinstance(path, str) and path in aliases else path
+                                   for path in item["inputImages"]]
+        item[key] = ref
+    if input_images:
+        added = [stage_preview(staging, compress_preview(source)) for source in input_images]
+        new_paths.update(added)
+        refs = item["inputImages"] + added
+        before = item.get("before")
+        if before and before not in refs:
+            refs.insert(0, before)
+        elif not before and item.get("mode") == "edit":
+            item["before"] = next(path for path in refs if isinstance(path, str) and path.startswith("assets/"))
+        item["inputImages"] = refs
+    replacements = {}
+    for path in example_paths(item):
+        if isinstance(path, str) and (path in new_paths or path in replacements):
+            continue
+        source = example_asset_path(case_id, web_dir, path)
+        content = compress_preview(source, reuse_webp=path in published_paths)
+        if content is None:
+            ref = "assets/" + source.relative_to(assets_dir).as_posix()
+            target = staging / ref
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+        else:
+            ref = stage_preview(staging, content)
+            new_paths.add(ref)
+        replacements[path] = ref
+    replace_example_paths(item, replacements)
+    return new_paths
 
 
 def validate_case(case_id, item, web_dir=WEB_DIR):
@@ -62,11 +180,7 @@ def validate_case(case_id, item, web_dir=WEB_DIR):
     if not isinstance(item.get("inputImages", []), list):
         raise ValueError(f"{case_id}: inputImages 须为示例输入图列表。")
     for value in example_paths(item):
-        if not isinstance(value, str) or not value.startswith("assets/"):
-            raise ValueError(f"{case_id}: 样例图片须指向 assets/ 内的本地图片。")
-        path = (web_dir / value).resolve()
-        if not path.is_relative_to((web_dir / "assets").resolve()) or not path.is_file() or path.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp"}:
-            raise ValueError(f"{case_id}: {value} 图片不存在或格式不支持。")
+        example_asset_path(case_id, web_dir, value)
     count = item.get("requiredInputs", 0)
     if type(count) is not int or not 0 <= count <= 10 or (item["mode"] == "edit" and count < 1):
         raise ValueError(f"{case_id}: requiredInputs 无效。")
@@ -136,6 +250,8 @@ def main():
     add.add_argument("--prompt-file", required=True, type=Path)
     add.add_argument("--preview", required=True, type=Path)
     add.add_argument("--before", type=Path)
+    add.add_argument("--input-image", action="append", type=Path,
+                     help="Supply an additional example input image. Repeat in display order.")
     add.add_argument("--replace", action="store_true")
     args = parser.parse_args()
     try:
@@ -150,41 +266,24 @@ def main():
         item["originalPrompt"] = args.prompt_file.read_text(encoding="utf-8")
         item.setdefault("inputImages", [])
         item.setdefault("requiredInputs", 0)
-        copies = []
-        for key, source in (("preview", args.preview), ("before", args.before)):
-            if source is None:
-                continue
-            # Content-based names keep existing published assets intact on validation failure.
-            suffix = source.suffix.lower()
-            if suffix not in {".png", ".jpg", ".jpeg", ".webp"}:
-                raise ValueError("案例效果图须为 PNG、JPG 或 WebP。")
-            content = source.read_bytes()
-            name = hashlib.sha256(content).hexdigest()[:24] + suffix
-            target = WEB_DIR / "assets" / name
-            copies.append((source, target))
-            item[key] = "assets/" + name
-        # Check in a temporary directory before publishing images or changing the catalog.
-        import tempfile
-        with tempfile.TemporaryDirectory() as tmp:
-            check_dir = Path(tmp)
-            (check_dir / "assets").mkdir()
-            copy_sources = {"assets/" + target.name: source for source, target in copies}
-            for path in example_paths(item):
-                if not isinstance(path, str) or not (check_dir / path).resolve().is_relative_to((check_dir / "assets").resolve()):
-                    raise ValueError(f"{case_id}: 样例图片须指向 assets/ 内的本地图片。")
-                source = copy_sources.get(path, WEB_DIR / path)
-                if path not in copy_sources and not source.resolve().is_relative_to((WEB_DIR / "assets").resolve()):
-                    raise ValueError(f"{case_id}: 样例图片须指向 assets/ 内的本地图片。")
-                (check_dir / path).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(source, check_dir / path)
-            validate_case(case_id, item, check_dir)
-        for source, target in copies:
-            if not target.exists():
-                shutil.copyfile(source, target)
-        data["templates"][case_id] = item
-        temporary = CATALOG_PATH.with_suffix(".tmp")
-        temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        temporary.replace(CATALOG_PATH)
+        web_dir = CATALOG_PATH.parent
+        published_paths = {path for case in data["templates"].values() for path in example_paths(case)}
+        with tempfile.TemporaryDirectory(prefix=".catalog-", dir=web_dir) as tmp:
+            staging = Path(tmp)
+            new_paths = stage_case_images(case_id, item, {"preview": args.preview, "before": args.before},
+                                          published_paths, web_dir, staging, input_images=args.input_image)
+            validate_case(case_id, item, staging)
+            # Get the current catalog after encoding, before publishing new assets.
+            data = load_catalog(CATALOG_PATH)
+            if case_id in data["templates"] and not args.replace:
+                raise ValueError("案例 ID 已存在；需要替换时显式加 --replace。")
+            data["templates"][case_id] = item
+            temporary = staging / CATALOG_PATH.name
+            temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            for path in new_paths:
+                if not (web_dir / path).exists():
+                    (staging / path).replace(web_dir / path)
+            temporary.replace(CATALOG_PATH)
         print(json.dumps({"status": "ok", "id": case_id, "cases": len(data["templates"])}, ensure_ascii=False))
         return 0
     except (OSError, ValueError, KeyError, TypeError) as exc:

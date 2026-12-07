@@ -42,9 +42,9 @@ python3 "$SKILL_DIR/scripts/catalog.py" add \
 python3 "$SKILL_DIR/scripts/catalog.py" validate
 ```
 
-The importer preserves the full prompt including whitespace, copies the preview into the skill using a content-based filename, validates metadata, and atomically updates the library. Existing IDs require `--replace`. Refresh the webpage to load the new case. Existing drafts are retained; a changed case revision requires a page refresh before new tasks can be submitted.
+The importer preserves the full prompt including whitespace and publishes display images as WebP with a maximum long edge of 1600 px. Keep the original files separately for full-resolution use. Set `width` and `height` to the intended generation dimensions so Studio can derive the automatic aspect ratio. Use `--replace` for an existing ID. After validation succeeds, refresh any open Studio page to load the new case revision.
 
-For editing cases set `mode` to `edit`, `requiredInputs` to the minimum number of user-uploaded images, and describe each required image in `recipe.inputRoles` in order. Optionally pass `--before /absolute/path/source.webp` and add `beforeLabel` to metadata. To show several originals on the canvas, list their local asset paths in `inputImages`, including the `before` image. These sample images are for display. The user supplies their own inputs, can edit each role and move images into the intended order.
+For editing cases set `mode` to `edit`, `requiredInputs` to the minimum number of user-uploaded images, and describe each required image in `recipe.inputRoles` in order. Optionally pass `--before /absolute/path/source.webp` and add `beforeLabel` to metadata. Pass `--input-image` for each additional example input in display order. To reuse published images, list their local asset paths in `inputImages`, including the `before` image. These sample images are for display. The user supplies their own inputs, can edit each role and move images into the intended order.
 
 The recipe describes the visual effect and adaptation decisions. Keep case-specific details here rather than adding another globally discoverable skill. Name and style descriptions are rendered as text; previews must be local assets. Model calls use the standalone `scripts/images.py` client, this skill's own Python requirements and the user's SenseNova configuration.
 
