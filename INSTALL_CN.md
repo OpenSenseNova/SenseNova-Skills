@@ -8,7 +8,7 @@
 
 使用 Image Studio 请参考其[独立安装指南](docs/sn-image-studio_cn.md)。直接生图无需安装上述 Agent；按需求改写提示词时，选择 Codex、Claude Code 或 Hermes 的 ACP 服务。
 
-使用图片拆层请参考其[独立使用指南](docs/sn-image-to-layers_cn.md)。它使用宿主 Agent 的模型和图片编辑工具，不需要单独配置 SenseNova 生图 API；仅有可用的聊天模型还不够。
+使用图片分层请参考其[独立使用指南](docs/sn-image-to-layers_cn.md)。它使用宿主 Agent 的模型和图片编辑工具，不需要单独配置 SenseNova 生图 API；仅有可用的聊天模型还不够。
 
 ---
 
@@ -358,7 +358,7 @@ cp -r skills/* ~/.hermes/skills/
 
 部分 skill 有自己的 Python 依赖、API key 或运行时要求，请按需查阅对应的使用指南：
 
-- 图片拆层：[`docs/sn-image-to-layers_cn.md`](docs/sn-image-to-layers_cn.md)（Python 3.10+、Node.js 22+、npm、可写的运行时缓存，以及支持参考图输入和前景透明通道的宿主图片编辑工具）
+- 图片分层：[`docs/sn-image-to-layers_cn.md`](docs/sn-image-to-layers_cn.md)（Python 3.10+、Node.js 22+、npm、可写的运行时缓存，以及支持参考图输入和前景透明通道的宿主图片编辑工具）
 - 图像与可视化：[`docs/sn-image-generate.md`](docs/sn-image-generate.md)
 - Image Studio：[`docs/sn-image-studio_cn.md`](docs/sn-image-studio_cn.md)（Python 3.10+、独立生图依赖、SenseNova 生图凭据，以及可选的 Codex / Claude Code / Hermes ACP 接入）
 - 演示文稿：[`docs/sn-ppt-generate_cn.md`](docs/sn-ppt-generate_cn.md)
@@ -373,7 +373,7 @@ cp -r skills/* ~/.hermes/skills/
 
 ## 4. 验证整体可用
 
-对于 `sn-image-to-layers`，在仓库根目录执行 `python3 skills/sn-image-to-layers/scripts/host.py doctor`。若缺少依赖，将子命令改为 `setup` 安装后再运行 `doctor`；安装需联网，依赖保存在独立缓存中。这仅检查本地环境，还需确认宿主图片编辑工具能接收参考图、输出保留前景透明通道的 PNG，并匹配参考图比例。按[使用指南](docs/sn-image-to-layers_cn.md)让 Agent 完成一次图片拆层和视觉核对；仅能发现 skill 或通过 `doctor` 不代表端到端流程可用。
+对于 `sn-image-to-layers`，在仓库根目录执行 `python3 skills/sn-image-to-layers/scripts/host.py doctor`。若缺少依赖，将子命令改为 `setup` 安装后再运行 `doctor`；安装需联网，依赖保存在独立缓存中。这仅检查本地环境，还需确认宿主图片编辑工具能接收参考图、输出保留前景透明通道的 PNG，并匹配参考图比例。按[使用指南](docs/sn-image-to-layers_cn.md)让 Agent 完成一次图片分层和视觉核对；仅能发现 skill 或通过 `doctor` 不代表端到端流程可用。
 
 启动 agent，发送：
 
