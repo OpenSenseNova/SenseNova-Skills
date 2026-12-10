@@ -1,4 +1,4 @@
-# 图片拆层
+# 图片分层
 
 [English](sn-image-to-layers.md) | 简体中文
 
@@ -32,7 +32,7 @@ python3 skills/sn-image-to-layers/scripts/host.py doctor
 
 安装通过 npm 和 pip 在独立缓存中完成，不修改 skill 源码目录。默认缓存为 `~/.cache/sn-image-to-layers`，可通过 `LAYER_SKILL_CACHE` 指定其他可写目录。安装与运行应保持缓存配置和 Python 环境一致。离线使用需提前准备与当前平台、Python 匹配的缓存，宿主工具也必须能在相应环境下工作。
 
-`doctor` 通过不代表宿主模型认证、图片编辑能力或完整拆层流程已验证。
+`doctor` 通过不代表宿主模型认证、图片编辑能力或完整分层流程已验证。
 
 ## 在 Agent 中调用
 
