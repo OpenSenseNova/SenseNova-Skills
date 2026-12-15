@@ -116,7 +116,7 @@ def search(query: str, limit: int, api_key: str | None = None) -> list[dict]:
                 doi = id_elem.text
             elif id_type == "pmc" and id_elem.text:
                 # 规范化：去掉 "PMC" 前缀，只保留数字
-                pmc_id = id_elem.text.lstrip("PMCpmc").strip() or id_elem.text
+                pmc_id = id_elem.text.removeprefix("PMC").removeprefix("pmc").strip() or id_elem.text
 
         # MeSH 关键词
         keywords = [kw.text for kw in medline.findall(".//Keyword") if kw.text]
