@@ -7,6 +7,38 @@
 > 💡 Note: Bi-weekly updates are listed in reverse chronological order.
 ---
 
+## 2026.11.2-12.13
+
+### Image Studio: From Style Reference to Finished Image
+
+`sn-image-studio` is a browser-based workspace for text-to-image generation and image editing. Start with a curated example, describe what you want to change in plain language, then choose whether to generate a prompt for review or use it to create an image.
+
+- **Start with a visual reference**: Explore more than 60 style examples, including paper-cut art, collage, illustration, portraits, and posters. Pick a direction without having to write a prompt from scratch.
+
+- **Make changes in plain language**: For example, choose a paper-cut style and ask: “Make this a Guilin landscape, but keep the original headline.” Review the rewritten prompt before generating an image.
+
+- **Create from text or edit an image**: Generate a new image from a description, or upload a photo, product shot, or sketch to edit. You can also choose an aspect ratio.
+
+- **Review and reuse your work**: Preview and compare results, download finished images, and save prompts and examples for future projects.
+
+Image Studio is for community members exploring visual directions, making posters, or developing an existing image further.
+
+### Image to Layers: Make a Finished Image Editable
+
+`sn-image-to-layers` is for situations where you have a poster, screenshot, or single-page design, but no source file. Upload the image, and the tool attempts to separate elements such as the background, text, shapes, and main subject into layers. You can adjust those layers in a browser-based editor, then export the result as image assets or a PPTX file.
+
+- **Separate visual elements**: Organize detected text, shapes, and images into layers that you can move, hide, or reorder.
+
+- **Fill in covered areas**: When you move a foreground element, the tool attempts to reconstruct the background behind it to reduce visible gaps.
+
+- **Adjust the layout**: Change positions, sizes, and text styling in the editor, and compare your edits with the original image.
+
+- **Export for further editing**: Download the layers as assets or export a PPTX file. Text and shapes are kept editable where possible. Results depend on the complexity of the source image, so check the exported file before using it.
+
+Image to Layers is for people updating an old poster, repurposing existing artwork, or bringing a single-page design into a presentation for further editing.
+
+---
+
 ## 2026.9.27-11.1
 
 ### PPT Creation Workflow Improvements
