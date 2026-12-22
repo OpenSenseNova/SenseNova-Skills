@@ -81,6 +81,31 @@ the supported aspect ratios are `1:1`, `4:3`, `3:4`, `16:9`, `9:16`, `3:2`,
 instead of being sent as a size the API rejects. The built-in `sensenova`
 default remains unchanged.
 
+### Magic Hour Backend
+
+Set `SN_IMAGE_GEN_MODEL_TYPE=magic-hour` to use [Magic Hour](https://magichour.ai).
+Create a key at <https://magichour.ai/developer>. Images use credits from that account.
+
+```bash
+SN_IMAGE_GEN_MODEL_TYPE=magic-hour \
+SN_IMAGE_GEN_BASE_URL=https://api.magichour.ai/v1 \
+SN_IMAGE_GEN_MODEL=default \
+SN_IMAGE_GEN_API_KEY=... \
+python sn_agent_runner.py sn-image-generate \
+    --prompt "A product portrait" \
+    --image-size 2k \
+    --aspect-ratio 9:16
+```
+
+`default` lets Magic Hour pick a model the account can use. To name one, see the
+[API reference](https://docs.magichour.ai/api-reference), which also lists the
+resolutions each model supports.
+
+The client submits `POST /ai-image-generator`, polls `GET /image-projects/{id}` and
+downloads the result without the API key. The file suffix follows the image type the
+server returns. Supported ratios are `1:1`, `16:9` and `9:16`. Other ratios and
+`--negative-prompt` fail before anything is submitted.
+
 ### Output Path
 
 Default output: `/tmp/openclaw-sn-image/t2i_<timestamp>.png`

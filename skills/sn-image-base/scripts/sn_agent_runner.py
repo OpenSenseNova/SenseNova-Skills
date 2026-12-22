@@ -32,6 +32,7 @@ from sn_image_base.exceptions import (
 )
 from sn_image_base.generation import (
     AtlasCloudText2ImageClient,
+    MagicHourText2ImageClient,
     NanoBananaText2ImageClient,
     OpenAIImageGenerationClient,
     SensenovaText2ImageClient,
@@ -312,8 +313,23 @@ async def run_image_generate(args: argparse.Namespace) -> tuple[dict, int]:
             f"Using Atlas Cloud model {global_configs.SN_IMAGE_GEN_MODEL!r} for image generation",
             file=sys.stderr,
         )
+    elif global_configs.SN_IMAGE_GEN_MODEL_TYPE == "magic-hour":
+        if not global_configs.SN_IMAGE_GEN_MODEL:
+            env_var_help = global_configs.get_env_var_help("SN_IMAGE_GEN_MODEL")
+            raise BadConfigurationError(f"No model provided. {env_var_help}")
+        client = MagicHourText2ImageClient(
+            api_key=api_key,
+            base_url=base_url,
+            model=global_configs.SN_IMAGE_GEN_MODEL,
+            timeout=args.timeout,
+            ssl_verify=not args.insecure,
+        )
+        print(
+            f"Using Magic Hour model {global_configs.SN_IMAGE_GEN_MODEL!r} for image generation",
+            file=sys.stderr,
+        )
     else:
-        supported_types = "sensenova, nano-banana, openai-image, atlas-cloud"
+        supported_types = "sensenova, nano-banana, openai-image, atlas-cloud, magic-hour"
         raise BadConfigurationError(
             f"Unsupported SN_IMAGE_GEN_MODEL_TYPE {global_configs.SN_IMAGE_GEN_MODEL_TYPE!r}. "
             f"Supported values: {supported_types}."
