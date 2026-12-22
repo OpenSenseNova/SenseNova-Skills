@@ -80,6 +80,11 @@ generation API. Configure `SN_IMAGE_GEN_BASE_URL=https://api.atlascloud.ai/api/v
 `SN_IMAGE_GEN_MODEL=bytedance/seedream-v5.0-lite`, and provide the key through
 `SN_IMAGE_GEN_API_KEY` (or `SN_API_KEY`). The default `sensenova` backend is unchanged.
 
+Set `SN_IMAGE_GEN_MODEL_TYPE=magic-hour` to use [Magic Hour](https://magichour.ai).
+Configure `SN_IMAGE_GEN_BASE_URL=https://api.magichour.ai/v1`,
+`SN_IMAGE_GEN_MODEL=default`, and `SN_IMAGE_GEN_API_KEY` with a key from
+<https://magichour.ai/developer>. It supports the `1:1`, `16:9` and `9:16` ratios.
+
 ### sn-image-recognize
 
 Image recognition tool that uses VLM (Vision Language Model) to analyze image content. Supports multiple image inputs.
